@@ -32,14 +32,6 @@ Python 的文档字符串跟注释同色；普通三引号字符串仍是绿色�
 
 包激活时会自动登记两个主题，不需要修改 `custom-theme-load-path`。安装后用 `M-x load-theme` 选择 `bluecherry`（亮色）或 `bluecherry-dark`（暗色）。如果希望启动时加载暗色版，在包初始化之后调用 `(load-theme 'bluecherry-dark)`。
 
-如果要开发主题，可改为从现有 Git 工作副本安装：
-
-```elisp
-(package-vc-install-from-checkout "/path/to/BlueCherry" "bluecherry-theme")
-```
-
-把示例路径换成实际路径，并保留工作副本：包目录会链接到它。
-
 ## English
 
 BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dark`) variants. Its syntax colors are inspired by the code blocks in [Cherry Studio](https://github.com/CherryHQ/cherry-studio)'s default theme. Its interface and package faces are adapted from Emacs's built-in [Modus Themes](https://protesilaos.com/emacs/modus-themes/).
@@ -69,11 +61,3 @@ Requires Emacs 30.1 or later and Git. Evaluate this once with `M-:`:
 ```
 
 Package activation registers both themes automatically. No changes to `custom-theme-load-path` are needed. Run `M-x load-theme` and select `bluecherry` (light) or `bluecherry-dark` (dark). To load the dark theme at startup, call `(load-theme 'bluecherry-dark)` after package initialization.
-
-If you are developing the themes, install from your existing Git checkout instead:
-
-```elisp
-(package-vc-install-from-checkout "/path/to/BlueCherry" "bluecherry-theme")
-```
-
-Replace the example path with your checkout's path and keep the checkout in place: the package directory links to it.
