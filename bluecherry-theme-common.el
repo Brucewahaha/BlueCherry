@@ -9,6 +9,10 @@
 (eval-and-compile (require-theme 'modus-themes))
 (require 'face-remap)
 
+(declare-function modus-themes-declare "modus-themes"
+                  (name family description background-mode core-palette
+                        user-palette overrides-palette))
+
 (defconst bluecherry--palette-mappings
   '((builtin keyword) (preprocessor keyword)
     (comment fg-dim) (docstring string) (docmarkup constant)
@@ -39,17 +43,29 @@
 
 (defun bluecherry--apply (theme base colors)
   "Define THEME with COLORS over the BASE palette without enabling BASE."
-  (let ((base-palette (intern (format "%s-palette" base)))
-        (palette (intern (format "%s-palette" theme)))
-        (overrides (append colors bluecherry--palette-mappings)))
+  (let* ((legacy (macrop 'modus-themes-theme))
+         (base-palette
+          (intern (if legacy (format "%s-palette" base)
+                    (format "modus-themes-%s-palette"
+                            (string-remove-prefix "modus-" (symbol-name base))))))
+         (palette (intern (format "%s-palette" theme)))
+         (overrides (append colors bluecherry--palette-mappings)))
     (unless (boundp base-palette)
       (load-theme base :no-confirm :no-enable))
     (set palette
          (append overrides
                  (seq-remove (lambda (entry) (assq (car entry) overrides))
                              (symbol-value base-palette))))
-    ;; Expand against the palette assembled at load time.
-    (eval (list 'modus-themes-theme theme palette) t))
+    (if legacy
+        ;; Modus 4 uses a macro that expects unquoted symbols.
+        (eval (list 'modus-themes-theme theme palette) t)
+      ;; Modus 5 uses a function and reads the palette from theme metadata.
+      (let* ((properties (get theme 'theme-properties))
+             (args (list theme (plist-get properties :family)
+                         (get theme 'theme-documentation)
+                         (plist-get properties :background-mode) palette nil nil)))
+        (apply #'modus-themes-declare args)
+        (apply (symbol-function 'modus-themes-theme) args))))
   (bluecherry--set-extra-faces theme))
 
 (defun bluecherry--set-extra-faces (theme)
