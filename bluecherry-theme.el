@@ -1,6 +1,14 @@
 ;;; bluecherry-theme.el --- BlueCherry light theme -*- lexical-binding: t; -*-
 
+;; Version: 0.1.0
+;; Package-Requires: ((emacs "30.1"))
+
 ;;; Code:
+
+;;;###autoload
+(when load-file-name
+  (add-to-list 'custom-theme-load-path
+               (file-name-directory load-file-name)))
 
 (eval-and-compile (require-theme 'bluecherry-theme-common))
 

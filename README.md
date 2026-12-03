@@ -23,25 +23,22 @@ Python 的文档字符串跟注释同色；普通三引号字符串仍是绿色�
 
 ### 安装
 
-已在 Emacs 30.1 上验证，无需额外安装主题包。把仓库放到 `user-emacs-directory` 下的 `site-lisp/BlueCherry/`，作为手动安装的第三方主题。默认路径下可以这样克隆：
-
-```sh
-mkdir -p ~/.emacs.d/site-lisp
-git clone https://github.com/Brucewahaha/BlueCherry.git ~/.emacs.d/site-lisp/BlueCherry
-```
-
-不用 Git 也可以：[下载 ZIP](https://github.com/Brucewahaha/BlueCherry/archive/refs/heads/main.zip)，把解压出来的目录放到 `site-lisp/`，并改名为 `BlueCherry`。
-
-在 Emacs 配置中添加下面一行。主题使用 `custom-theme-load-path`，只加到 `load-path` 不够：
+需要 Emacs 30.1 或更新版本以及 Git。在 Emacs 中用 `M-:` 执行一次：
 
 ```elisp
-(add-to-list 'custom-theme-load-path
-             (expand-file-name "site-lisp/BlueCherry/" user-emacs-directory))
+(package-vc-install
+ '(bluecherry-theme :url "https://github.com/Brucewahaha/BlueCherry.git"))
 ```
 
-重启 Emacs，或用 `M-x eval-region` 执行这一行，再用 `M-x load-theme` 选择 `bluecherry`（亮色）或 `bluecherry-dark`（暗色）。如果希望启动时自动加载，在配置中接着写 `(load-theme 'bluecherry-dark)`。
+包激活时会自动登记两个主题，不需要修改 `custom-theme-load-path`。安装后用 `M-x load-theme` 选择 `bluecherry`（亮色）或 `bluecherry-dark`（暗色）。如果希望启动时加载暗色版，在包初始化之后调用 `(load-theme 'bluecherry-dark)`。
 
-也可以把三个 `bluecherry-*.el` 文件一起复制到 `user-emacs-directory`（通常是 `~/.emacs.d/`），直接用 `M-x load-theme`，不必添加搜索路径。
+如果要开发主题，可改为从现有 Git 工作副本安装：
+
+```elisp
+(package-vc-install-from-checkout "/path/to/BlueCherry" "bluecherry-theme")
+```
+
+把示例路径换成实际路径，并保留工作副本：包目录会链接到它。
 
 ## English
 
@@ -64,22 +61,19 @@ Python docstrings use the comment color. Ordinary triple-quoted strings stay gre
 
 ### Installation
 
-Tested on Emacs 30.1. No additional theme packages are needed. Install the theme under `site-lisp/BlueCherry/` in `user-emacs-directory`. For the default directory:
-
-```sh
-mkdir -p ~/.emacs.d/site-lisp
-git clone https://github.com/Brucewahaha/BlueCherry.git ~/.emacs.d/site-lisp/BlueCherry
-```
-
-Without Git, [download the ZIP](https://github.com/Brucewahaha/BlueCherry/archive/refs/heads/main.zip), move the extracted directory into `site-lisp/`, and rename it to `BlueCherry`.
-
-Add the following to your Emacs init file. Themes are discovered through `custom-theme-load-path`; adding the directory to `load-path` alone is not enough:
+Requires Emacs 30.1 or later and Git. Evaluate this once with `M-:`:
 
 ```elisp
-(add-to-list 'custom-theme-load-path
-             (expand-file-name "site-lisp/BlueCherry/" user-emacs-directory))
+(package-vc-install
+ '(bluecherry-theme :url "https://github.com/Brucewahaha/BlueCherry.git"))
 ```
 
-Restart Emacs, or evaluate that line with `M-x eval-region`. Then use `M-x load-theme` and select `bluecherry` (light) or `bluecherry-dark` (dark). To load the dark theme at startup, add `(load-theme 'bluecherry-dark)` after the path setup.
+Package activation registers both themes automatically. No changes to `custom-theme-load-path` are needed. Run `M-x load-theme` and select `bluecherry` (light) or `bluecherry-dark` (dark). To load the dark theme at startup, call `(load-theme 'bluecherry-dark)` after package initialization.
 
-Alternatively, copy all three `bluecherry-*.el` files into `user-emacs-directory` (usually `~/.emacs.d/`) and use `M-x load-theme` without adding a search path.
+If you are developing the themes, install from your existing Git checkout instead:
+
+```elisp
+(package-vc-install-from-checkout "/path/to/BlueCherry" "bluecherry-theme")
+```
+
+Replace the example path with your checkout's path and keep the checkout in place: the package directory links to it.
