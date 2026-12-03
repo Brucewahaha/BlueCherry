@@ -18,7 +18,8 @@
    (type "#66e6f7") (fnname "#8fc2fb") (bluecherry-tag "#fda4af")
    (fg-link "#61a7fc") (fg-added "#48de81") (fg-removed "#fa7b7b")
    (bg-added-faint "#2b3c3b") (bg-added "#2c453f") (bg-added-refine "#2f5345")
-   (bg-removed-faint "#3b333a") (bg-removed "#45373e") (bg-removed-refine "#563d44")))
+    (bg-removed-faint "#3b333a") (bg-removed "#45373e") (bg-removed-refine "#563d44"))
+ '((region ((t :background "#3e4776" :foreground unspecified)))))
 
 (provide-theme 'bluecherry-dark)
 ;;; bluecherry-dark-theme.el ends here

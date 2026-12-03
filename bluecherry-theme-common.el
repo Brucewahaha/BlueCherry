@@ -41,8 +41,9 @@
     (bg-tab-bar bg-dim) (bg-tab-current bg-inactive) (bg-tab-other bg-dim))
   "Semantic palette mappings shared by the two BlueCherry variants.")
 
-(defun bluecherry--apply (theme base colors)
-  "Define THEME with COLORS over the BASE palette without enabling BASE."
+(defun bluecherry--apply (theme base colors &optional extra-faces)
+  "Define THEME with COLORS over the BASE palette without enabling BASE.
+EXTRA-FACES are variant-specific face overrides."
   (let* ((legacy (macrop 'modus-themes-theme))
          (base-palette
           (intern (if legacy (format "%s-palette" base)
@@ -66,16 +67,17 @@
                          (plist-get properties :background-mode) palette nil nil)))
         (apply #'modus-themes-declare args)
         (apply (symbol-function 'modus-themes-theme) args))))
-  (bluecherry--set-extra-faces theme))
+  (bluecherry--set-extra-faces theme extra-faces))
 
-(defun bluecherry--set-extra-faces (theme)
-  "Apply THEME's additional syntax and UI faces."
+(defun bluecherry--set-extra-faces (theme extra-faces)
+  "Apply THEME's shared face overrides and variant-specific EXTRA-FACES."
   (let* ((tag (modus-themes-get-color-value 'bluecherry-tag nil theme))
          (added (modus-themes-get-color-value 'fg-added nil theme))
          (fg (modus-themes-get-color-value 'fg-main nil theme))
          ;; Brackets, delimiters, function calls and property references
          ;; already inherit their respective base faces in Emacs.
-         (faces `((font-lock-number-face ((t :foreground ,fg)))
+          (faces `(,@extra-faces
+                   (font-lock-number-face ((t :foreground ,fg)))
                   (font-lock-escape-face ((t :inherit font-lock-punctuation-face)))
                   (font-lock-operator-face ((t :inherit font-lock-variable-name-face)))
                   (font-lock-negation-char-face ((t :inherit (bold font-lock-operator-face))))
