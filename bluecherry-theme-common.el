@@ -76,8 +76,7 @@ EXTRA-FACES are variant-specific face overrides."
          (fg (modus-themes-get-color-value 'fg-main nil theme))
          ;; Brackets, delimiters, function calls and property references
          ;; already inherit their respective base faces in Emacs.
-          (faces `(,@extra-faces
-                   (font-lock-number-face ((t :foreground ,fg)))
+          (faces `((font-lock-number-face ((t :foreground ,fg)))
                   (font-lock-escape-face ((t :inherit font-lock-punctuation-face)))
                   (font-lock-operator-face ((t :inherit font-lock-variable-name-face)))
                   (font-lock-negation-char-face ((t :inherit (bold font-lock-operator-face))))
@@ -93,6 +92,11 @@ EXTRA-FACES are variant-specific face overrides."
                   (markdown-html-tag-name-face ((t :foreground ,tag)))
                   (markdown-url-face ((t :inherit link)))
                   (success ((t :inherit bold :foreground ,added))))))
+    ;; Keep one specification per face so variant overrides work both during
+    ;; direct loading and deferred activation (e.g. Consult previews).
+    (setq faces (append extra-faces
+                        (seq-remove (lambda (entry) (assq (car entry) extra-faces))
+                                    faces)))
     ;; When `load-theme' defers activation, duplicate specs are applied
     ;; in reverse precedence.  Replace the pending entries instead.
     (put theme 'theme-settings

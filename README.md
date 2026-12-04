@@ -15,11 +15,12 @@ BlueCherry 是一套 Emacs 主题，提供亮色 `bluecherry` 和暗色 `blueche
 | 关键字 | 紫 `#6c28da` | 紫 `#c4b4fd` |
 | 函数 | 蓝 `#2056d1` | 蓝 `#8fc2fb` |
 | 类型 | 青 `#0e6983` | 青 `#66e6f7` |
-| 字符串 | 绿 `#006e50` | 绿 `#70e9b9` |
-| 常量与 C++ 中归为常量的限定名 | 橙 `#9c4705` | 橙 `#febb73` |
-| 注释、括号和转义 | 灰 `#606060` | 灰 `#a1a1a1` |
+| 字符串 | 绿 `#006e50` | 橙 `#febb73` |
+| 常量与 C++ 中归为常量的限定名 | 橙 `#9c4705` | 绿 `#70e9b9` |
+| 标点和括号 | 灰 `#606060` | 正文色 `#e8e8e8` |
+| 注释和转义 | 灰 `#606060` | 灰 `#a1a1a1` |
 
-Python 的文档字符串跟注释同色；普通三引号字符串仍是绿色。
+Python 的文档字符串跟注释同色；普通三引号字符串使用字符串色。转义字符单独着色需语言模式提供相应 face。
 
 ### 安装
 
@@ -45,11 +46,12 @@ BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dar
 | Keywords | Purple `#6c28da` | Purple `#c4b4fd` |
 | Functions | Blue `#2056d1` | Blue `#8fc2fb` |
 | Types | Cyan `#0e6983` | Cyan `#66e6f7` |
-| Strings | Green `#006e50` | Green `#70e9b9` |
-| Constants and C++ qualifiers highlighted as constants | Orange `#9c4705` | Orange `#febb73` |
-| Comments, brackets, and escapes | Gray `#606060` | Gray `#a1a1a1` |
+| Strings | Green `#006e50` | Orange `#febb73` |
+| Constants and C++ qualifiers highlighted as constants | Orange `#9c4705` | Green `#70e9b9` |
+| Punctuation and brackets | Gray `#606060` | Text color `#e8e8e8` |
+| Comments and escapes | Gray `#606060` | Gray `#a1a1a1` |
 
-Python docstrings use the comment color. Ordinary triple-quoted strings stay green.
+Python docstrings use the comment color. Ordinary triple-quoted strings use the string color. Separate escape coloring requires the language mode to provide the appropriate face.
 
 ### Installation
 
