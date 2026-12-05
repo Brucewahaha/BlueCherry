@@ -14,7 +14,7 @@
  '((bg-main "#303030") (fg-main "#e8e8e8") (fg-dim "#a1a1a1")
    (bg-dim "#32353d") (bg-inactive "#393d44") (bg-active "#494c53")
    (border bg-active) (bg-region "#33455c") (bg-search-current "#415b78")
-    (keyword "#c4b4fd") (string "#febb73") (constant "#70e9b9")
+    (keyword "#c4b4fd") (string "#70e9b9") (constant "#66e6f7")
    (type "#66e6f7") (fnname "#8fc2fb") (bluecherry-tag "#fda4af")
    (fg-link "#61a7fc") (fg-added "#48de81") (fg-removed "#fa7b7b")
    (bg-added-faint "#2b3c3b") (bg-added "#2c453f") (bg-added-refine "#2f5345")

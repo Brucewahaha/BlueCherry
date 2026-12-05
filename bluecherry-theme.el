@@ -19,14 +19,18 @@
 
 (bluecherry--apply
  'bluecherry 'modus-operandi
- '((bg-main "#e5eaf0") (fg-main "#191919") (fg-dim "#606060")
+ '((bg-main "#e5eaf0") (fg-main "#191919") (fg-dim "#737373")
    (bg-dim "#dbe0e5") (bg-inactive "#d3d7dd") (bg-active "#c2c6cb")
    (border bg-active) (bg-region "#becfef") (bg-search-current "#adbee7")
-   (keyword "#6c28da") (string "#006e50") (constant "#9c4705")
-   (type "#0e6983") (fnname "#2056d1") (bluecherry-tag "#c0143d")
-   (fg-link fnname) (fg-added "#0d6b31") (fg-removed "#b51d25")
+    (keyword "#6c28da") (string "#008020") (constant "#107490")
+    (type "#107490") (fnname "#2461e9") (bluecherry-tag "#c0143d")
+    (fg-link fnname) (fg-added "#117e3b") (fg-removed "#dd2829")
    (bg-added-faint "#d2dfdf") (bg-added "#c7d8d5") (bg-added-refine "#b5cec6")
-   (bg-removed-faint "#e1d8de") (bg-removed "#decdd4") (bg-removed-refine "#dabdc3")))
+    (bg-removed-faint "#e1d8de") (bg-removed "#decdd4") (bg-removed-refine "#dabdc3"))
+ '((font-lock-punctuation-face ((t :inherit default :foreground "#191919")))
+   (font-lock-bracket-face ((t :inherit font-lock-punctuation-face :foreground "#191919")))
+   (font-lock-delimiter-face ((t :inherit font-lock-punctuation-face :foreground "#191919")))
+   (font-lock-escape-face ((t :inherit font-lock-comment-face :foreground "#737373")))))
 
 (provide-theme 'bluecherry)
 ;;; bluecherry-theme.el ends here

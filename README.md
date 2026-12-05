@@ -13,12 +13,18 @@ BlueCherry 是一套 Emacs 主题，提供亮色 `bluecherry` 和暗色 `blueche
 | 编辑器背景 | 蓝灰 `#e5eaf0` | 深灰 `#303030` |
 | 正文、变量和数字 | `#191919` | `#e8e8e8` |
 | 关键字 | 紫 `#6c28da` | 紫 `#c4b4fd` |
-| 函数 | 蓝 `#2056d1` | 蓝 `#8fc2fb` |
-| 类型 | 青 `#0e6983` | 青 `#66e6f7` |
-| 字符串 | 绿 `#006e50` | 橙 `#febb73` |
-| 常量与 C++ 中归为常量的限定名 | 橙 `#9c4705` | 绿 `#70e9b9` |
-| 标点和括号 | 灰 `#606060` | 正文色 `#e8e8e8` |
-| 注释和转义 | 灰 `#606060` | 灰 `#a1a1a1` |
+| 函数 | 蓝 `#2461e9` | 蓝 `#8fc2fb` |
+| 类型 | 青 `#107490` | 青 `#66e6f7` |
+| 字符串 | 绿 `#008020` | 绿 `#70e9b9` |
+| 常量与 C++ 中归为常量的限定名 | 青 `#107490` | 浅蓝 `#66e6f7` |
+| 标点和括号 | 正文色 `#191919` | 正文色 `#e8e8e8` |
+| 注释和转义 | 灰 `#737373` | 灰 `#a1a1a1` |
+| 标签与选择器 | 玫红 `#c0143d` | 玫红 `#fda4af` |
+| 链接 | 蓝 `#2461e9` | 蓝 `#61a7fc` |
+| Diff 新增前景 | 绿 `#117e3b` | 绿 `#48de81` |
+| Diff 删除前景 | 红 `#dd2829` | 红 `#fa7b7b` |
+
+亮色基础色值由 Cherry 原始 OKLCH 值转换为 8 位 sRGB，字符串另改用更鲜的绿色 `#008020`。颜色类别采用本主题的自定义映射，背景和选区保留自定义值。
 
 Python 的文档字符串跟注释同色；普通三引号字符串使用字符串色。转义字符单独着色需语言模式提供相应 face。
 
@@ -44,12 +50,18 @@ BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dar
 | Editor background | Blue-gray `#e5eaf0` | Dark gray `#303030` |
 | Text, variables, and numbers | `#191919` | `#e8e8e8` |
 | Keywords | Purple `#6c28da` | Purple `#c4b4fd` |
-| Functions | Blue `#2056d1` | Blue `#8fc2fb` |
-| Types | Cyan `#0e6983` | Cyan `#66e6f7` |
-| Strings | Green `#006e50` | Orange `#febb73` |
-| Constants and C++ qualifiers highlighted as constants | Orange `#9c4705` | Green `#70e9b9` |
-| Punctuation and brackets | Gray `#606060` | Text color `#e8e8e8` |
-| Comments and escapes | Gray `#606060` | Gray `#a1a1a1` |
+| Functions | Blue `#2461e9` | Blue `#8fc2fb` |
+| Types | Cyan `#107490` | Cyan `#66e6f7` |
+| Strings | Green `#008020` | Green `#70e9b9` |
+| Constants and C++ qualifiers highlighted as constants | Cyan `#107490` | Light blue `#66e6f7` |
+| Punctuation and brackets | Text color `#191919` | Text color `#e8e8e8` |
+| Comments and escapes | Gray `#737373` | Gray `#a1a1a1` |
+| Tags and selectors | Rose `#c0143d` | Rose `#fda4af` |
+| Links | Blue `#2461e9` | Blue `#61a7fc` |
+| Added Diff foreground | Green `#117e3b` | Green `#48de81` |
+| Removed Diff foreground | Red `#dd2829` | Red `#fa7b7b` |
+
+Light base colors are converted from Cherry's original OKLCH values to 8-bit sRGB, with strings adjusted to a more vivid green (`#008020`). This theme uses custom category mappings, backgrounds, and selection colors.
 
 Python docstrings use the comment color. Ordinary triple-quoted strings use the string color. Separate escape coloring requires the language mode to provide the appropriate face.
 
