@@ -12,6 +12,7 @@ BlueCherry 是一套 Emacs 主题，提供亮色 `bluecherry` 和暗色 `blueche
 | --- | --- | --- |
 | 编辑器背景 | 蓝灰 `#e5eaf0` | 深灰 `#303030` |
 | 正文、变量和数字 | `#191919` | `#e8e8e8` |
+| 光标 | `#191919` | 橙 `#febb73` |
 | 关键字 | 紫 `#6c28da` | 紫 `#c4b4fd` |
 | 函数 | 蓝 `#2461e9` | 蓝 `#8fc2fb` |
 | 类型 | 青 `#107490` | 青 `#66e6f7` |
@@ -49,6 +50,7 @@ BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dar
 | --- | --- | --- |
 | Editor background | Blue-gray `#e5eaf0` | Dark gray `#303030` |
 | Text, variables, and numbers | `#191919` | `#e8e8e8` |
+| Cursor | `#191919` | Orange `#febb73` |
 | Keywords | Purple `#6c28da` | Purple `#c4b4fd` |
 | Functions | Blue `#2461e9` | Blue `#8fc2fb` |
 | Types | Cyan `#107490` | Cyan `#66e6f7` |

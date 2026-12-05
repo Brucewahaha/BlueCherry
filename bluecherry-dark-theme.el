@@ -12,6 +12,7 @@
 (bluecherry--apply
  'bluecherry-dark 'modus-vivendi
  '((bg-main "#303030") (fg-main "#e8e8e8") (fg-dim "#a1a1a1")
+   (cursor "#febb73")
    (bg-dim "#32353d") (bg-inactive "#393d44") (bg-active "#494c53")
    (border bg-active) (bg-region "#33455c") (bg-search-current "#415b78")
     (keyword "#c4b4fd") (string "#70e9b9") (constant "#66e6f7")
