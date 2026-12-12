@@ -13,6 +13,10 @@ BlueCherry 是一套 Emacs 主题，提供亮色 `bluecherry` 和暗色 `blueche
 | 编辑器背景 | 蓝灰 `#e5eaf0` | 深灰 `#303030` |
 | 正文、变量和数字 | `#191919` | `#e8e8e8` |
 | 光标 | `#191919` | 橙 `#febb73` |
+| 当前行背景 | 浅灰 `#dbe0e5` | 灰 `#464647` |
+| Visual / 鼠标选区背景 | 浅蓝 `#becfef` | 深蓝 `#0034b8` |
+| 多编辑（Iedit）匹配项背景 | 薄荷绿 `#a7d8b8` | 青绿 `#3b5c53` |
+| 匹配括号背景 / 前景 | 琥珀 `#efba65` / `#191919` | 浅青 `#94e8f4` / `#18282e` |
 | 关键字 | 紫 `#6c28da` | 紫 `#c4b4fd` |
 | 函数 | 蓝 `#2461e9` | 蓝 `#8fc2fb` |
 | 类型 | 青 `#107490` | 青 `#66e6f7` |
@@ -51,6 +55,10 @@ BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dar
 | Editor background | Blue-gray `#e5eaf0` | Dark gray `#303030` |
 | Text, variables, and numbers | `#191919` | `#e8e8e8` |
 | Cursor | `#191919` | Orange `#febb73` |
+| Current line background | Light gray `#dbe0e5` | Gray `#464647` |
+| Visual / mouse selection background | Light blue `#becfef` | Deep blue `#0034b8` |
+| Iedit occurrence background | Mint green `#a7d8b8` | Teal `#3b5c53` |
+| Matching bracket background / foreground | Amber `#efba65` / `#191919` | Light cyan `#94e8f4` / `#18282e` |
 | Keywords | Purple `#6c28da` | Purple `#c4b4fd` |
 | Functions | Blue `#2461e9` | Blue `#8fc2fb` |
 | Types | Cyan `#107490` | Cyan `#66e6f7` |

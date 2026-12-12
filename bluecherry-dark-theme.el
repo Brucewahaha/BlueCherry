@@ -20,7 +20,11 @@
    (fg-link "#61a7fc") (fg-added "#48de81") (fg-removed "#fa7b7b")
    (bg-added-faint "#2b3c3b") (bg-added "#2c453f") (bg-added-refine "#2f5345")
     (bg-removed-faint "#3b333a") (bg-removed "#45373e") (bg-removed-refine "#563d44"))
- '((region ((t :background "#3e4776" :foreground unspecified)))
+  '((hl-line ((t :background "#464647" :extend t)))
+    (region ((t :background "#0034b8" :foreground unspecified)))
+    (iedit-occurrence ((t :inherit modus-themes-search-lazy :background "#3b5c53")))
+    (show-paren-match ((t :background "#94e8f4" :foreground "#18282e"
+                          :underline nil :weight bold)))
    (font-lock-punctuation-face ((t :inherit default :foreground "#e8e8e8")))
    (font-lock-escape-face ((t :inherit font-lock-comment-face :foreground "#a1a1a1")))))
 
