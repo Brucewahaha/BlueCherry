@@ -24,9 +24,7 @@
     (region ((t :background "#0034b8" :foreground unspecified)))
     (iedit-occurrence ((t :inherit modus-themes-search-lazy :background "#3b5c53")))
     (show-paren-match ((t :background "#94e8f4" :foreground "#18282e"
-                          :underline nil :weight bold)))
-   (font-lock-punctuation-face ((t :inherit default :foreground "#e8e8e8")))
-   (font-lock-escape-face ((t :inherit font-lock-comment-face :foreground "#a1a1a1")))))
+                          :underline nil :weight bold)))))
 
 (provide-theme 'bluecherry-dark)
 ;;; bluecherry-dark-theme.el ends here

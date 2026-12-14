@@ -29,11 +29,7 @@
     (bg-removed-faint "#e1d8de") (bg-removed "#decdd4") (bg-removed-refine "#dabdc3"))
   '((iedit-occurrence ((t :inherit modus-themes-search-lazy :background "#a7d8b8")))
     (show-paren-match ((t :background "#efba65" :foreground "#191919"
-                          :underline nil :weight bold)))
-    (font-lock-punctuation-face ((t :inherit default :foreground "#191919")))
-   (font-lock-bracket-face ((t :inherit font-lock-punctuation-face :foreground "#191919")))
-   (font-lock-delimiter-face ((t :inherit font-lock-punctuation-face :foreground "#191919")))
-   (font-lock-escape-face ((t :inherit font-lock-comment-face :foreground "#737373")))))
+                          :underline nil :weight bold)))))
 
 (provide-theme 'bluecherry)
 ;;; bluecherry-theme.el ends here

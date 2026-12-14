@@ -16,7 +16,8 @@
 (defconst bluecherry--palette-mappings
   '((builtin keyword) (preprocessor keyword)
     (comment fg-dim) (docstring string) (docmarkup constant)
-    (variable fg-main) (rx-backslash fg-dim) (rx-construct comment)
+    (fnname-call fnname) (variable fg-main) (variable-use variable) (property variable)
+    (rx-backslash fg-dim) (rx-construct comment)
     (accent-0 fg-link) (accent-1 keyword) (accent-2 type) (accent-3 bluecherry-tag)
     (fg-link-symbolic fg-link) (fg-link-visited keyword)
     (underline-link fg-link) (underline-link-symbolic fg-link)
@@ -69,18 +70,30 @@ EXTRA-FACES are variant-specific face overrides."
         (apply (symbol-function 'modus-themes-theme) args))))
   (bluecherry--set-extra-faces theme extra-faces))
 
+(defconst bluecherry--syntax-faces
+  '((keyword modus-themes-bold font-lock-keyword-face font-lock-builtin-face)
+    (keyword nil font-lock-preprocessor-face)
+    (fnname nil font-lock-function-name-face font-lock-function-call-face)
+    (type modus-themes-bold font-lock-type-face)
+    (constant nil font-lock-constant-face)
+    (constant modus-themes-slant font-lock-doc-markup-face)
+    (string nil font-lock-string-face font-lock-regexp-face)
+    (string modus-themes-slant font-lock-doc-face)
+    (fg-dim modus-themes-slant font-lock-comment-face font-lock-comment-delimiter-face
+            font-lock-escape-face)
+    (fg-dim modus-themes-bold font-lock-regexp-grouping-backslash font-lock-regexp-grouping-construct)
+    (fg-main modus-themes-bold font-lock-warning-face)
+    (fg-main nil font-lock-variable-name-face font-lock-variable-use-face
+             font-lock-property-name-face font-lock-property-use-face
+             font-lock-number-face font-lock-operator-face font-lock-punctuation-face
+             font-lock-bracket-face font-lock-delimiter-face font-lock-misc-punctuation-face))
+  "Groups of (COLOR OPTIONAL-STYLE FACES...) using BlueCherry syntax colors.")
+
 (defun bluecherry--set-extra-faces (theme extra-faces)
   "Apply THEME's shared face overrides and variant-specific EXTRA-FACES."
   (let* ((tag (modus-themes-get-color-value 'bluecherry-tag nil theme))
          (added (modus-themes-get-color-value 'fg-added nil theme))
-         (fg (modus-themes-get-color-value 'fg-main nil theme))
-         ;; Brackets, delimiters, function calls and property references
-         ;; already inherit their respective base faces in Emacs.
-          (faces `((font-lock-number-face ((t :foreground ,fg)))
-                  (font-lock-escape-face ((t :inherit font-lock-punctuation-face)))
-                  (font-lock-operator-face ((t :inherit font-lock-variable-name-face)))
-                  (font-lock-negation-char-face ((t :inherit (bold font-lock-operator-face))))
-                  (font-lock-punctuation-face ((t :inherit shadow)))
+         (faces `((font-lock-negation-char-face ((t :inherit (bold font-lock-operator-face))))
                   (css-property ((t :inherit font-lock-property-name-face)))
                   (css-selector ((t :foreground ,tag)))
                   (typescript-ts-jsx-tag-face ((t :foreground ,tag)))
@@ -92,6 +105,10 @@ EXTRA-FACES are variant-specific face overrides."
                   (markdown-html-tag-name-face ((t :foreground ,tag)))
                   (markdown-url-face ((t :inherit link)))
                   (success ((t :inherit bold :foreground ,added))))))
+    (dolist (group bluecherry--syntax-faces)
+      (let ((color (modus-themes-get-color-value (car group) nil theme)))
+        (dolist (face (cddr group))
+          (push `(,face ((t :foreground ,color :inherit ,(cadr group)))) faces))))
     ;; Keep one specification per face so variant overrides work both during
     ;; direct loading and deferred activation (e.g. Consult previews).
     (setq faces (append extra-faces

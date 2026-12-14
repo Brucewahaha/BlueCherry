@@ -31,6 +31,8 @@ BlueCherry 是一套 Emacs 主题，提供亮色 `bluecherry` 和暗色 `blueche
 
 亮色基础色值由 Cherry 原始 OKLCH 值转换为 8 位 sRGB，字符串另改用更鲜的绿色 `#008020`。颜色类别采用本主题的自定义映射，背景和选区保留自定义值。
 
+BlueCherry 直接定义核心 Font Lock 配色，界面和插件样式继续使用 Modus。函数定义与调用同色，变量和成员属性的定义与引用都使用正文色。
+
 Python 的文档字符串跟注释同色；普通三引号字符串使用字符串色。转义字符单独着色需语言模式提供相应 face。
 
 ### 安装
@@ -72,6 +74,8 @@ BlueCherry is an Emacs theme with light (`bluecherry`) and dark (`bluecherry-dar
 | Removed Diff foreground | Red `#dd2829` | Red `#fa7b7b` |
 
 Light base colors are converted from Cherry's original OKLCH values to 8-bit sRGB, with strings adjusted to a more vivid green (`#008020`). This theme uses custom category mappings, backgrounds, and selection colors.
+
+BlueCherry sets core Font Lock colors directly and uses Modus for interface and package styling. Function calls match definitions; variables and properties use the text color for both declarations and references.
 
 Python docstrings use the comment color. Ordinary triple-quoted strings use the string color. Separate escape coloring requires the language mode to provide the appropriate face.
 
